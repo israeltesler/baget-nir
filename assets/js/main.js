@@ -442,6 +442,17 @@
       }
     });
 
+    var resizeCloseTimer;
+    window.addEventListener(
+      'resize',
+      function () {
+        if (!root.classList.contains('is-open')) return;
+        window.clearTimeout(resizeCloseTimer);
+        resizeCloseTimer = window.setTimeout(resetOrder, 150);
+      },
+      { passive: true }
+    );
+
     [optionsBefore, optionsAfter].forEach(function (panel) {
       panel.querySelectorAll('a[href="#"]').forEach(function (a) {
         a.addEventListener('click', function (e) {
