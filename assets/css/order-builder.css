@@ -1,0 +1,81 @@
+/* הרכבת הזמנה מהירה — באגט ניר */
+body.order-builder-page {
+  background-color: #0b0a08;
+  color: #ffffff;
+  font-family: 'Heebo', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(244, 185, 29, 0.08) 0%, transparent 55%),
+    radial-gradient(circle at 85% 90%, rgba(244, 185, 29, 0.05) 0%, transparent 45%);
+}
+
+.order-builder-page .nir-card {
+  background-color: #14120e;
+  border: 1px solid rgba(244, 185, 29, 0.25);
+}
+
+.order-builder-page .nir-option {
+  background-color: #1c1913;
+  border: 1px solid rgba(244, 185, 29, 0.22);
+  color: #ffffff;
+  transition: all 0.18s ease;
+}
+
+.order-builder-page .nir-option:hover:not(:disabled) {
+  border-color: rgba(244, 185, 29, 0.7);
+  background-color: #242018;
+}
+
+.order-builder-page .nir-option-active {
+  background-color: #f4b91d !important;
+  border-color: #f4b91d !important;
+  color: #0b0a08 !important;
+  font-weight: 900 !important;
+  box-shadow: 0 6px 22px -4px rgba(244, 185, 29, 0.45);
+}
+
+.order-builder-page .nir-option-active .nir-price-tag {
+  color: #0b0a08 !important;
+  opacity: 0.92;
+}
+
+.order-builder-page .nir-option-locked {
+  opacity: 0.35 !important;
+  cursor: not-allowed !important;
+  border-style: dashed !important;
+  border-color: rgba(168, 162, 158, 0.35) !important;
+  background-color: #11100d !important;
+}
+
+.order-builder-page .nir-cta-btn {
+  background-color: #f4b91d;
+  color: #0b0a08;
+  box-shadow: 0 8px 28px -4px rgba(244, 185, 29, 0.52);
+  transition: all 0.2s ease;
+}
+
+.order-builder-page .nir-cta-btn:hover {
+  background-color: #ffca3a;
+  transform: translateY(-1px);
+  box-shadow: 0 12px 32px -4px rgba(244, 185, 29, 0.65);
+}
+
+.order-builder-page .nir-cta-btn:active {
+  transform: scale(0.99);
+}
+
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.order-builder-page .animate-reveal {
+  animation: panelReveal 0.25s ease-out forwards;
+}
