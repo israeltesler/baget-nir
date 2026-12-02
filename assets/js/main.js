@@ -464,7 +464,7 @@
 
     function setMenuMode() {
       bar.classList.remove('is-past-menu');
-      primary.href = '#menu';
+      primary.href = 'menu.html';
       primary.setAttribute('aria-label', 'מעבר לתפריט');
       icon.textContent = '≡';
       label.textContent = 'לתפריט';
