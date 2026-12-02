@@ -2205,10 +2205,24 @@ body::before {
 }
 
 .hero-order-circle--quick {
-  background: var(--gold, #f4b91d);
+  /* זהב המותג כמו כפתורי האתר / nir-gold */
+  background: linear-gradient(165deg, #ffca3a 0%, #f4b91d 48%, #e0a818 100%);
   color: #fff;
   font-weight: 800;
+  border-color: rgba(255, 236, 180, 0.95);
+  box-shadow:
+    0 4px 16px rgba(0, 0, 0, 0.42),
+    0 0 20px rgba(244, 185, 29, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+.hero-order-circle--quick:hover {
+  background: linear-gradient(165deg, #ffe08a 0%, #ffca3a 45%, #f4b91d 100%);
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.45),
+    0 0 24px rgba(244, 185, 29, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
 }
 
 .hero-order-circle-label--stack {
