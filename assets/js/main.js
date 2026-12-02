@@ -68,7 +68,7 @@
   /** טלפון לחיוג · וואטסאפ — מספר בינלאומי ללא + (9725XXXXXXXX) */
   var HERO_CONTACT = {
     phone: '046712669',
-    whatsapp: ''
+    whatsapp: '972522248288'
   };
 
   /** קישורי רשתות — להחליף כשמתקבלים מהעסק */
@@ -262,7 +262,10 @@
     var facebook = document.getElementById('header-facebook');
     if (instagram) instagram.href = SOCIAL_LINKS.instagram;
     if (facebook) facebook.href = SOCIAL_LINKS.facebook;
-    if (whatsapp) whatsapp.href = buildWhatsAppHref();
+    if (whatsapp) {
+      whatsapp.href = 'hazmana.html';
+      whatsapp.title = 'הרכבת הזמנה מהירה';
+    }
 
     [instagram, whatsapp, facebook].forEach(function (link) {
       if (!link) return;
@@ -330,15 +333,9 @@
     if (easi) easi.href = DELIVERY_LINKS.easi;
 
     if (whatsapp) {
-      var waDigits = String(HERO_CONTACT.whatsapp || '').replace(/\D/g, '');
-      if (waDigits) {
-        var waText = encodeURIComponent('שלום, אני רוצה להזמין מבאגט ניר');
-        whatsapp.href = 'https://wa.me/' + waDigits + '?text=' + waText;
-      } else {
-        whatsapp.href = '#';
-        whatsapp.setAttribute('aria-disabled', 'true');
-        whatsapp.title = 'מספר WhatsApp יתווסף בקרוב';
-      }
+      whatsapp.href = 'hazmana.html';
+      whatsapp.removeAttribute('aria-disabled');
+      whatsapp.title = 'הרכבת הזמנה מהירה — שליחה לוואטסאפ';
     }
 
     function updateToggleLabel() {

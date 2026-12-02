@@ -46,6 +46,7 @@ python3 -m http.server 8080
 
 - `index.html` — דף הבית
 - `menu.html` — הפניה ל-`index.html#menu` (התפריט משולב בדף הבית)
+- `hazmana.html` — הרכבת הזמנה מהירה (שליחה ל-WhatsApp 052-2248288)
 - `assets/css/menu-interactive.css`, `assets/js/menu-filter.js` — תפריט אינטראקטיבי (Tailwind) בסעיף `#menu`
 - `assets/css/style.css` — עיצוב
 - `assets/js/main.js` — תפריט, שעות, סטטוס
