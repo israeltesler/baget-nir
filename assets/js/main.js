@@ -464,7 +464,7 @@
 
     function setMenuMode() {
       bar.classList.remove('is-past-menu');
-      primary.href = 'menu.html';
+      primary.href = '#menu';
       primary.setAttribute('aria-label', 'מעבר לתפריט');
       icon.textContent = '≡';
       label.textContent = 'לתפריט';
@@ -580,7 +580,6 @@
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   initLoader();
-  renderMenu();
   renderHours();
   renderGallery();
   initLogoAndHero();

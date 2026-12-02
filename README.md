@@ -15,7 +15,7 @@ python3 -m http.server 8080
 ## מה כבר מוגדר
 
 - עיצוב שחור וזהב, מובייל קודם + סרגל פעולות תחתון
-- **תפריט ומחירים** בדף `menu.html` (עיצוב אינטראקטיבי); מקור מחירים גם ב-`MENU_ITEMS` ב-`main.js` וצילום לוח (`assets/img/menu-board.png`)
+- **תפריט ומחירים** בסעיף `#menu` בדף הבית (עיצוב אינטראקטיבי עם סינון קטגוריות); מקור מחירים ישן ב-`MENU_ITEMS` ב-`main.js` לעדכון עתידי
 - כשרות מהדרין (ללא מספר תעודה)
 - שעות: א'–ה' 10:30–01:00 (למחרת), שישי — שעות קצרות (placeholder), שבת סגור
 - סטטוס פתוח/סגור אוטומטי ב-`assets/js/main.js`
@@ -45,7 +45,8 @@ python3 -m http.server 8080
 ## קבצים
 
 - `index.html` — דף הבית
-- `menu.html` — דף תפריט מלא (Tailwind, עיצוב מהקובץ שהועלה) עם סינון קטגוריות
+- `menu.html` — הפניה ל-`index.html#menu` (התפריט משולב בדף הבית)
+- `assets/css/menu-interactive.css`, `assets/js/menu-filter.js` — תפריט אינטראקטיבי (Tailwind) בסעיף `#menu`
 - `assets/css/style.css` — עיצוב
 - `assets/js/main.js` — תפריט, שעות, סטטוס
 - `assets/img/menu-board.png` — צילום לוח התפריט (מקור המחירים)
