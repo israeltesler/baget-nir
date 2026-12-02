@@ -1362,9 +1362,15 @@ body::before {
   color: var(--muted);
 }
 
-.menu-section {
+.menu-section,
+.menu-teaser-section {
   background: var(--bg);
   color: var(--cream);
+}
+
+.menu-teaser-actions {
+  margin: clamp(1.25rem, 4vw, 2rem) 0 0;
+  text-align: center;
 }
 
 .menu-board {
