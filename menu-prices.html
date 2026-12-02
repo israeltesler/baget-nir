@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>באגט ניר | התפריט שלנו — טבריה</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&family=Rubik:wght@600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/menu-interactive.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#0A0A0A', dark: '#141414', card: '#1A1A1A', cardHover: '#222222',
+              gold: '#F5B81C', goldDark: '#D99E0B', goldLight: '#FFD154', border: '#2A2A2A'
+            }
+          },
+          fontFamily: { sans: ['Heebo', 'sans-serif'], display: ['Rubik', 'Heebo', 'sans-serif'] }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="bg-brand-black text-white">
+  <p class="text-center pt-4"><a class="text-brand-gold font-bold" href="index.html">← חזרה לדף הבית</a></p>
+  <section class="interactive-menu-wrap" id="menu">    <!-- אזור כותרת התפריט (Hero Banner) -->
+    <section class="relative pt-8 pb-6 sm:pt-12 sm:pb-8 px-4 text-center overflow-hidden">
+        <div class="max-w-3xl mx-auto relative z-10">
+            <!-- תגיות כשרות ומיקום כמו במיתוג -->
+            <div class="inline-flex flex-wrap items-center justify-center gap-3 mb-4 text-xs sm:text-sm font-medium">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-card border border-brand-gold/30 text-white">
+                    <span class="text-brand-gold font-bold">כ׳</span>
+                    <span>כשרות מהדרין</span>
+                </span>
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-card border border-brand-gold/30 text-white">
+                    <svg class="w-3.5 h-3.5 text-brand-gold fill-current" viewBox="0 0 24 24">
+                        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                    </svg>
+                    <span>בלב טבריה</span>
+                </span>
+            </div>
+
+            <!-- כותרת ראשית דרמטית -->
+            <h2 id="menu-title" class="font-display font-black text-4xl sm:text-5xl md:text-6xl tracking-tight text-white mb-2">
+                התפריט <span class="text-brand-gold">שלנו</span>
+            </h2>
+            
+            <!-- קווים מוזהבים דקורטיביים ותת-כותרת -->
+            <div class="flex items-center justify-center gap-3 my-3">
+                <span class="h-[2px] w-10 sm:w-16 bg-gradient-to-l from-brand-gold to-transparent rounded-full"></span>
+                <span class="text-brand-gold text-xs font-bold tracking-widest uppercase">BAGUETTE NIR</span>
+                <span class="h-[2px] w-10 sm:w-16 bg-gradient-to-r from-brand-gold to-transparent rounded-full"></span>
+            </div>
+
+            <p class="text-neutral-300 text-base sm:text-lg max-w-xl mx-auto font-normal leading-relaxed">
+                בוחרים מנה, בוחרים לחם — <span class="text-white font-semibold">בשרים איכותיים בלחם טרי</span>
+            </p>
+        </div>
+    </section>
+
+    <!-- סרגל ניווט וסינון קטגוריות אינטראקטיבי -->
+    <nav aria-label="סינון קטגוריות בתפריט" class="sticky top-[var(--header-h,64px)] z-30 bg-brand-black/95 backdrop-blur-md border-y border-brand-border/70 py-3">
+        <div class="max-w-5xl mx-auto px-4">
+            <div id="category-tabs" class="flex items-center justify-start sm:justify-center gap-2 overflow-x-auto no-scrollbar py-0.5">
+                <button type="button" data-filter="all" 
+                        class="filter-btn active shrink-0 px-4 py-2 rounded-full text-sm font-bold transition-all duration-200 bg-brand-gold text-brand-black shadow-md">
+                    הכל
+                </button>
+                <button type="button" data-filter="shawarma" 
+                        class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-brand-card text-neutral-300 border border-brand-border hover:border-brand-gold/50 hover:text-white">
+                    שווארמה
+                </button>
+                <button type="button" data-filter="grill" 
+                        class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-brand-card text-neutral-300 border border-brand-border hover:border-brand-gold/50 hover:text-white">
+                    בשרים ועל האש
+                </button>
+                <button type="button" data-filter="light" 
+                        class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-brand-card text-neutral-300 border border-brand-border hover:border-brand-gold/50 hover:text-white">
+                    קלות וצמחוני
+                </button>
+                <button type="button" data-filter="sides" 
+                        class="filter-btn shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all duration-200 bg-brand-card text-neutral-300 border border-brand-border hover:border-brand-gold/50 hover:text-white">
+                    תוספות וצלחת
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- תוכן התפריט הראשי -->
+    <div class="max-w-5xl mx-auto px-4 pt-8 space-y-10">
+
+        <!-- 1. קטגוריית שווארמה (מנת הדגל המומלצת) -->
+        <section data-category="shawarma" class="menu-category animate-fade-up">
+            <div class="flex items-baseline justify-between mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-brand-gold font-display font-black text-sm tracking-wider">01</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">עיקריות — שווארמה</h2>
+                </div>
+                <span class="text-xs font-bold px-3 py-1 rounded-full bg-brand-gold/15 text-brand-gold border border-brand-gold/40">
+                    המומלצת שלנו ★
+                </span>
+            </div>
+
+            <!-- כרטיס ראשי מודגש לשווארמה -->
+            <div class="relative rounded-2xl bg-gradient-to-br from-brand-card via-brand-card to-[#1F1A10] border-2 border-brand-gold/60 p-5 sm:p-7 gold-glow overflow-hidden">
+                <!-- עיטור רקע עדין -->
+                <div class="absolute -left-10 -top-10 w-40 h-40 rounded-full bg-brand-gold/5 pointer-events-none"></div>
+
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 mb-5 border-b border-brand-border">
+                    <div>
+                        <div class="flex items-center gap-2 mb-1">
+                            <h3 class="font-display font-black text-2xl sm:text-3xl text-brand-gold">שווארמה גלילית אמיתית</h3>
+                        </div>
+                        <p class="text-neutral-300 text-sm sm:text-base">
+                            נפרסת טרי מהשיפוד, מתובלת בתערובת הבית הסודית ומוגשת בלחם לבחירתכם עם מבחר סלטים טריים.
+                        </p>
+                    </div>
+                    <div class="shrink-0">
+                        <span class="inline-block text-xs text-brand-gold font-semibold bg-brand-black/60 px-3 py-1.5 rounded-lg border border-brand-gold/25">
+                            זמין גם בחצי מנה!
+                        </span>
+                    </div>
+                </div>
+
+                <!-- גריד מחירים ברור לכל סוגי הלחם של השווארמה -->
+                <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+                    <!-- חצי פיתה -->
+                    <div class="bg-brand-black/70 border border-brand-border hover:border-brand-gold/60 rounded-xl p-3.5 text-center transition-all duration-200 group">
+                        <span class="block text-xs text-neutral-400 mb-1">מנה קטנה</span>
+                        <span class="block font-bold text-white text-base sm:text-lg mb-1.5 group-hover:text-brand-gold transition-colors">חצי פיתה</span>
+                        <span class="inline-block font-display font-black text-xl sm:text-2xl text-brand-gold">₪28</span>
+                    </div>
+
+                    <!-- חצי באגט -->
+                    <div class="bg-brand-black/70 border border-brand-border hover:border-brand-gold/60 rounded-xl p-3.5 text-center transition-all duration-200 group">
+                        <span class="block text-xs text-neutral-400 mb-1">חצי קריספי</span>
+                        <span class="block font-bold text-white text-base sm:text-lg mb-1.5 group-hover:text-brand-gold transition-colors">חצי באגט</span>
+                        <span class="inline-block font-display font-black text-xl sm:text-2xl text-brand-gold">₪29</span>
+                    </div>
+
+                    <!-- פיתה -->
+                    <div class="bg-brand-black/70 border border-brand-border hover:border-brand-gold/60 rounded-xl p-3.5 text-center transition-all duration-200 group">
+                        <span class="block text-xs text-neutral-400 mb-1">קלאסי</span>
+                        <span class="block font-bold text-white text-base sm:text-lg mb-1.5 group-hover:text-brand-gold transition-colors">פיתה</span>
+                        <span class="inline-block font-display font-black text-xl sm:text-2xl text-brand-gold">₪35</span>
+                    </div>
+
+                    <!-- באגט -->
+                    <div class="bg-brand-black/90 border border-brand-gold/50 hover:border-brand-gold rounded-xl p-3.5 text-center transition-all duration-200 relative group">
+                        <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 bg-brand-gold text-brand-black text-[10px] font-black px-2 py-0.5 rounded-full whitespace-nowrap">
+                            הכי מבוקש
+                        </span>
+                        <span class="block text-xs text-neutral-400 mb-1">חם ופריך</span>
+                        <span class="block font-bold text-white text-base sm:text-lg mb-1.5 group-hover:text-brand-gold transition-colors">באגט</span>
+                        <span class="inline-block font-display font-black text-xl sm:text-2xl text-brand-gold">₪39</span>
+                    </div>
+
+                    <!-- לאפה -->
+                    <div class="col-span-2 sm:col-span-1 bg-brand-black/70 border border-brand-border hover:border-brand-gold/60 rounded-xl p-3.5 text-center transition-all duration-200 group">
+                        <span class="block text-xs text-neutral-400 mb-1">גדול ומפנק</span>
+                        <span class="block font-bold text-white text-base sm:text-lg mb-1.5 group-hover:text-brand-gold transition-colors">לאפה</span>
+                        <span class="inline-block font-display font-black text-xl sm:text-2xl text-brand-gold">₪43</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. קטגוריית בשרים ועל האש (מחיר אחיד וברור לכל המנות) -->
+        <section data-category="grill" class="menu-category animate-fade-up">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="text-brand-gold font-display font-black text-sm tracking-wider">02</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">בשרים ועל האש</h2>
+                </div>
+                <!-- תגית סיכום מחירים אחידה לסריקה מהירה -->
+                <div class="inline-flex items-center gap-2 bg-brand-card border border-brand-gold/30 rounded-xl px-3.5 py-1.5 text-xs sm:text-sm">
+                    <span class="text-neutral-400">מחיר אחיד:</span>
+                    <span class="text-white font-semibold">פיתה <strong class="text-brand-gold">₪35</strong></span>
+                    <span class="text-neutral-600">|</span>
+                    <span class="text-white font-semibold">באגט <strong class="text-brand-gold">₪39</strong></span>
+                    <span class="text-neutral-600">|</span>
+                    <span class="text-white font-semibold">לאפה <strong class="text-brand-gold">₪43</strong></span>
+                </div>
+            </div>
+
+            <!-- כרטיסי מנות הבשרים ועל האש -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                
+                <!-- מעורב -->
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-brand-gold/40 rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-white">מעורב</h3>
+                        <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">תערובת בשרים עשירה צרובה על הפלנצ'ה עם בצל ותבלינים</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-border/60 text-center">
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">פיתה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪35</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">באגט</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪39</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">לאפה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪43</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- שניצל -->
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-brand-gold/40 rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-white">שניצל</h3>
+                        <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">חזה עוף טרי בציפוי פריך וזהוב, מטוגן במקום</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-border/60 text-center">
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">פיתה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪35</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">באגט</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪39</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">לאפה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪43</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- חזה עוף -->
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-brand-gold/40 rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-white">חזה עוף</h3>
+                        <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">נתחי חזה עוף עסיסיים צלויים על האש במרינדה ביתית</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-border/60 text-center">
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">פיתה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪35</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">באגט</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪39</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">לאפה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪43</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- פרגיות -->
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-brand-gold/40 rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-white">פרגיות</h3>
+                        <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">נתחי פרגית רכים ועסיסיים צלויים היטב על הגריל</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-border/60 text-center">
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">פיתה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪35</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">באגט</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪39</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">לאפה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪43</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- קבב -->
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-brand-gold/40 rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-white">קבב</h3>
+                        <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">קבב ביתי מתובל בעשבי תיבול טריים וצלוי על האש</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-border/60 text-center">
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">פיתה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪35</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">באגט</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪39</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">לאפה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪43</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- לבבות -->
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-brand-gold/40 rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-white">לבבות</h3>
+                        <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">לבבות עוף טריים צלויים על הגריל בתיבול מסורתי</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-border/60 text-center">
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">פיתה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪35</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">באגט</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪39</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">לאפה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪43</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- כבד -->
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-brand-gold/40 rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-3 md:col-span-2">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-white">כבד</h3>
+                            <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">כבד עוף צלוי על האש במידת עשייה מדויקת</p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2.5 md:w-80 text-center">
+                            <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                                <span class="block text-[11px] text-neutral-400">פיתה</span>
+                                <span class="font-display font-bold text-brand-gold text-base">₪35</span>
+                            </div>
+                            <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                                <span class="block text-[11px] text-neutral-400">באגט</span>
+                                <span class="font-display font-bold text-brand-gold text-base">₪39</span>
+                            </div>
+                            <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                                <span class="block text-[11px] text-neutral-400">לאפה</span>
+                                <span class="font-display font-bold text-brand-gold text-base">₪43</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. קטגוריית מנות קלות וצמחוני -->
+        <section data-category="light" class="menu-category animate-fade-up">
+            <div class="flex items-center gap-2.5 mb-4">
+                <span class="text-brand-gold font-display font-black text-sm tracking-wider">03</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">מנות קלות וצמחוני</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                
+                <!-- נקניקיות -->
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-brand-gold/40 rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-white">נקניקיות</h3>
+                        <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">נקניקיות עסיסיות צלויות בלחם טרי לבחירתכם</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-border/60 text-center">
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">פיתה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪20</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">באגט</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪28</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">לאפה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪30</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- פלאפל -->
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-brand-gold/40 rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-xl text-white">פלאפל</h3>
+                            <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-700/40 px-2 py-0.5 rounded-full">צמחוני</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">כדורי פלאפל חמים ופריכים עם טחינה וסלטים טריים</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-border/60 text-center">
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">פיתה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪17</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">באגט</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪23</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">לאפה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪25</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- חביתה -->
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-brand-gold/40 rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-display font-bold text-xl text-white">חביתה</h3>
+                            <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-950/60 border border-emerald-700/40 px-2 py-0.5 rounded-full">צמחוני</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">חביתה טרייה מוכנה במקום בלחם חם עם סלטים</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-border/60 text-center">
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">פיתה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪18</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">באגט</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪22</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">לאפה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪25</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- טונה -->
+                <div class="bg-brand-card hover:bg-brand-cardHover border border-brand-border hover:border-brand-gold/40 rounded-2xl p-4 sm:p-5 transition-all duration-200 flex flex-col justify-between gap-3">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-white">טונה</h3>
+                        <p class="text-xs sm:text-sm text-neutral-400 mt-0.5">טונה איכותית עם מבחר סלטים, חמוצים וממרחים לבחירה</p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 border-t border-brand-border/60 text-center">
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">פיתה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪20</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">באגט</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪25</span>
+                        </div>
+                        <div class="bg-brand-black/60 rounded-lg py-1.5 px-2">
+                            <span class="block text-[11px] text-neutral-400">לאפה</span>
+                            <span class="font-display font-bold text-brand-gold text-base">₪27</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- הערת תפריט בולטת -->
+        <div class="rounded-xl bg-brand-gold/10 border border-brand-gold/35 px-4 py-3 flex items-center justify-center gap-2 text-center">
+            <span class="text-brand-gold font-black text-lg leading-none">*</span>
+            <p class="text-sm sm:text-base font-medium text-neutral-200">
+                המנות אינן כוללות תוספת צ׳יפס.
+            </p>
+        </div>
+
+        <!-- 4. קטגוריית תוספות ומנות בצלחת -->
+        <section data-category="sides" class="menu-category animate-fade-up">
+            <div class="flex items-center gap-2.5 mb-4">
+                <span class="text-brand-gold font-display font-black text-sm tracking-wider">04</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-white">תוספות ומנות בצלחת</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- צ'יפס קטן / גדול -->
+                <div class="bg-brand-card border border-brand-border hover:border-brand-gold/50 rounded-2xl p-5 flex items-center justify-between gap-4 transition-all duration-200">
+                    <div>
+                        <h3 class="font-display font-bold text-xl text-white">צ'יפס</h3>
+                        <p class="text-xs sm:text-sm text-neutral-400 mt-1">צ'יפס זהוב ופריך מטוגן במקום</p>
+                    </div>
+                    <div class="flex items-center gap-2.5 shrink-0">
+                        <div class="bg-brand-black/80 border border-brand-border rounded-xl px-3.5 py-2 text-center">
+                            <span class="block text-[11px] text-neutral-400">קטן</span>
+                            <span class="font-display font-black text-lg text-brand-gold">₪17</span>
+                        </div>
+                        <div class="bg-brand-black/80 border border-brand-border rounded-xl px-3.5 py-2 text-center">
+                            <span class="block text-[11px] text-neutral-400">גדול</span>
+                            <span class="font-display font-black text-lg text-brand-gold">₪22</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- מנה בצלחת + צ'יפס + סלטים -->
+                <div class="bg-gradient-to-l from-brand-card to-[#1E1910] border border-brand-gold/50 rounded-2xl p-5 flex items-center justify-between gap-4 transition-all duration-200">
+                    <div>
+                        <div class="inline-block text-[11px] font-bold text-brand-gold mb-1">ארוחה מלאה</div>
+                        <h3 class="font-display font-bold text-xl text-white">מנה בצלחת + צ'יפס + סלטים</h3>
+                        <p class="text-xs sm:text-sm text-neutral-300 mt-1">בשר לבחירה מוגש לצד צ'יפס חם ומבחר סלטי הבית</p>
+                    </div>
+                    <div class="shrink-0 bg-brand-gold text-brand-black rounded-2xl px-4 py-2.5 text-center shadow-lg">
+                        <span class="block text-[10px] font-extrabold uppercase tracking-wide">מחיר מנה</span>
+                        <span class="font-display font-black text-2xl leading-none">₪70</span>
+                    </div>
+                </div>
+
+            </div>
+        </section></section>
+  <script src="assets/js/menu-filter.js"></script>
+</body>
+</html>

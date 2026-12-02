@@ -1,32 +1,44 @@
 /* הרכבת הזמנה מהירה — באגט ניר */
+#menu.order-builder-embed,
 body.order-builder-page {
   background-color: #0b0a08;
-  color: #ffffff;
-  font-family: 'Heebo', sans-serif;
-  -webkit-tap-highlight-color: transparent;
   background-image:
     radial-gradient(circle at 50% 0%, rgba(244, 185, 29, 0.08) 0%, transparent 55%),
     radial-gradient(circle at 85% 90%, rgba(244, 185, 29, 0.05) 0%, transparent 45%);
+  color: #ffffff;
 }
 
-.order-builder-page .nir-card {
+#menu.order-builder-embed {
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(0.75rem, 3vw, 1.25rem);
+}
+
+body.order-builder-page {
+  font-family: 'Heebo', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#menu.order-builder-embed .nir-card,
+body.order-builder-page .nir-card {
   background-color: #14120e;
   border: 1px solid rgba(244, 185, 29, 0.25);
 }
 
-.order-builder-page .nir-option {
+#menu.order-builder-embed .nir-option,
+body.order-builder-page .nir-option {
   background-color: #1c1913;
   border: 1px solid rgba(244, 185, 29, 0.22);
   color: #ffffff;
   transition: all 0.18s ease;
 }
 
-.order-builder-page .nir-option:hover:not(:disabled) {
+#menu.order-builder-embed .nir-option:hover:not(:disabled),
+body.order-builder-page .nir-option:hover:not(:disabled) {
   border-color: rgba(244, 185, 29, 0.7);
   background-color: #242018;
 }
 
-.order-builder-page .nir-option-active {
+#menu.order-builder-embed .nir-option-active,
+body.order-builder-page .nir-option-active {
   background-color: #f4b91d !important;
   border-color: #f4b91d !important;
   color: #0b0a08 !important;
@@ -34,12 +46,14 @@ body.order-builder-page {
   box-shadow: 0 6px 22px -4px rgba(244, 185, 29, 0.45);
 }
 
-.order-builder-page .nir-option-active .nir-price-tag {
+#menu.order-builder-embed .nir-option-active .nir-price-tag,
+body.order-builder-page .nir-option-active .nir-price-tag {
   color: #0b0a08 !important;
   opacity: 0.92;
 }
 
-.order-builder-page .nir-option-locked {
+#menu.order-builder-embed .nir-option-locked,
+body.order-builder-page .nir-option-locked {
   opacity: 0.35 !important;
   cursor: not-allowed !important;
   border-style: dashed !important;
@@ -47,20 +61,23 @@ body.order-builder-page {
   background-color: #11100d !important;
 }
 
-.order-builder-page .nir-cta-btn {
+#menu.order-builder-embed .nir-cta-btn,
+body.order-builder-page .nir-cta-btn {
   background-color: #f4b91d;
   color: #0b0a08;
   box-shadow: 0 8px 28px -4px rgba(244, 185, 29, 0.52);
   transition: all 0.2s ease;
 }
 
-.order-builder-page .nir-cta-btn:hover {
+#menu.order-builder-embed .nir-cta-btn:hover,
+body.order-builder-page .nir-cta-btn:hover {
   background-color: #ffca3a;
   transform: translateY(-1px);
   box-shadow: 0 12px 32px -4px rgba(244, 185, 29, 0.65);
 }
 
-.order-builder-page .nir-cta-btn:active {
+#menu.order-builder-embed .nir-cta-btn:active,
+body.order-builder-page .nir-cta-btn:active {
   transform: scale(0.99);
 }
 
@@ -76,6 +93,7 @@ body.order-builder-page {
   }
 }
 
-.order-builder-page .animate-reveal {
+#menu.order-builder-embed .animate-reveal,
+body.order-builder-page .animate-reveal {
   animation: panelReveal 0.25s ease-out forwards;
 }
