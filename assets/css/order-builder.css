@@ -10,6 +10,16 @@ body.order-builder-page {
 
 #menu.order-builder-embed {
   padding: clamp(1.5rem, 4vw, 2.5rem) clamp(0.75rem, 3vw, 1.25rem);
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  box-sizing: border-box;
+}
+
+#menu.order-builder-embed .max-w-5xl {
+  width: 100%;
+  max-width: min(64rem, 100%);
+  min-width: 0;
 }
 
 body.order-builder-page {
