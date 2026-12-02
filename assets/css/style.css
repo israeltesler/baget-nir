@@ -2206,14 +2206,26 @@ body::before {
 
 .hero-order-circle--quick {
   background: var(--gold, #f4b91d);
-  color: #0b0a08;
+  color: #fff;
   font-weight: 800;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
 }
 
 .hero-order-circle-label--stack {
   font-size: clamp(0.52rem, 2.4cqi, 0.62rem);
   line-height: 1.15;
   text-align: center;
+}
+
+.hero-order-circle--quick .hero-order-circle-label--stack {
+  font-size: clamp(0.68rem, 3.6cqi, 0.95rem);
+  line-height: 1.1;
+  font-weight: 800;
+  color: #fff;
+}
+
+.hero-order-circle--quick.hero-order-chip {
+  font-size: clamp(0.78rem, 3.2cqi, 0.98rem);
 }
 
 .hero-order-circle--whatsapp {
