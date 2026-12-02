@@ -326,11 +326,11 @@
 
     var tenbis = document.getElementById('hero-order-tenbis');
     var wolt = document.getElementById('hero-order-wolt');
-    var easi = document.getElementById('hero-order-easi');
+    var quickOrder = document.getElementById('hero-order-quick');
     var whatsapp = document.getElementById('hero-order-whatsapp');
     if (tenbis) tenbis.href = DELIVERY_LINKS.tenbis;
     if (wolt) wolt.href = DELIVERY_LINKS.wolt;
-    if (easi) easi.href = DELIVERY_LINKS.easi;
+    if (quickOrder) quickOrder.href = '#menu';
 
     if (whatsapp) {
       whatsapp.href = '#menu';
