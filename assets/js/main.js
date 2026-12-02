@@ -263,7 +263,7 @@
     if (instagram) instagram.href = SOCIAL_LINKS.instagram;
     if (facebook) facebook.href = SOCIAL_LINKS.facebook;
     if (whatsapp) {
-      whatsapp.href = 'hazmana.html';
+      whatsapp.href = '#menu';
       whatsapp.title = 'הרכבת הזמנה מהירה';
     }
 
@@ -333,7 +333,7 @@
     if (easi) easi.href = DELIVERY_LINKS.easi;
 
     if (whatsapp) {
-      whatsapp.href = 'hazmana.html';
+      whatsapp.href = '#menu';
       whatsapp.removeAttribute('aria-disabled');
       whatsapp.title = 'הרכבת הזמנה מהירה — שליחה לוואטסאפ';
     }
@@ -462,9 +462,9 @@
     function setMenuMode() {
       bar.classList.remove('is-past-menu');
       primary.href = '#menu';
-      primary.setAttribute('aria-label', 'מעבר לתפריט');
+      primary.setAttribute('aria-label', 'מעבר להזמנה');
       icon.textContent = '≡';
-      label.textContent = 'לתפריט';
+      label.textContent = 'להזמנה';
     }
 
     function setCallMode() {
