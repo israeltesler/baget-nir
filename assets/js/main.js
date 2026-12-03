@@ -461,6 +461,10 @@
     });
   }
 
+  var MOBILE_BAR_PHONE_ICON_SVG =
+    '<svg class="mobile-bar-icon-svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' +
+    '<path fill="currentColor" d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.57c-2.83-1.44-5.15-3.75-6.59-6.59l1.57-1.57a.977.977 0 0 0 .24-1.01A17.88 17.88 0 0 1 8.62 5.01 1 1 0 0 0 7.62 4H4.01a1 1 0 0 0-1 1c0 9.39 7.61 17 17 17a1 1 0 0 0 1-1v-3.59a1 1 0 0 0-1-1.03z"/></svg>';
+
   function initMobileBar() {
     var bar = document.getElementById('mobile-bar');
     var primary = document.getElementById('mobile-bar-primary');
@@ -481,7 +485,7 @@
       bar.classList.add('is-past-menu');
       primary.href = 'tel:' + HERO_CONTACT.phone;
       primary.setAttribute('aria-label', 'חיוג לבאגט ניר, 04-671-2669');
-      icon.textContent = '☎';
+      icon.innerHTML = MOBILE_BAR_PHONE_ICON_SVG;
       label.textContent = 'התקשרו';
     }
 

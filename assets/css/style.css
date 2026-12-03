@@ -785,6 +785,17 @@ a:hover {
 .mobile-bar-icon {
   font-size: 1.15em;
   line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 1.35em;
+}
+
+.mobile-bar-icon-svg {
+  width: 1.35em;
+  height: 1.35em;
+  display: block;
+  color: inherit;
 }
 
 .mobile-bar-label {
