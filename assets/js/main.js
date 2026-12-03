@@ -472,9 +472,9 @@
     function setMenuMode() {
       bar.classList.remove('is-past-menu');
       primary.href = '#menu';
-      primary.setAttribute('aria-label', 'מעבר להזמנה');
-      icon.textContent = '≡';
-      label.textContent = 'להזמנה';
+      primary.setAttribute('aria-label', 'מעבר להזמנה מהירה');
+      icon.textContent = '⚡';
+      label.innerHTML = 'להזמנה<br>מהירה';
     }
 
     function setCallMode() {
