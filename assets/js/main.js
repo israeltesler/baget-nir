@@ -546,13 +546,17 @@
 
     document.body.classList.add('is-loading');
     var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var minShow = reduceMotion ? 0 : 850;
-    var maxWait = reduceMotion ? 100 : 4000;
+    var minShow = reduceMotion ? 0 : 380;
+    var maxWait = reduceMotion ? 80 : 2800;
+    var fadeMs = reduceMotion ? 0 : 400;
     var started = Date.now();
     var finished = false;
+    var windowReady = false;
+    var heroReady = false;
 
-    function finish() {
+    function maybeFinish() {
       if (finished) return;
+      if (!windowReady && !heroReady) return;
       finished = true;
       var delay = Math.max(0, minShow - (Date.now() - started));
       window.setTimeout(function () {
@@ -560,12 +564,48 @@
         document.body.classList.remove('is-loading');
         window.setTimeout(function () {
           loader.remove();
-        }, reduceMotion ? 0 : 650);
+        }, fadeMs);
       }, delay);
     }
 
-    window.addEventListener('load', finish, { once: true });
-    window.setTimeout(finish, maxWait);
+    var heroImg = document.querySelector('.hero-poster-image');
+    if (heroImg && heroImg.complete && heroImg.naturalWidth > 0) {
+      heroReady = true;
+    } else if (heroImg) {
+      heroImg.addEventListener(
+        'load',
+        function () {
+          heroReady = true;
+          maybeFinish();
+        },
+        { once: true }
+      );
+      heroImg.addEventListener(
+        'error',
+        function () {
+          heroReady = true;
+          maybeFinish();
+        },
+        { once: true }
+      );
+    } else {
+      heroReady = true;
+    }
+
+    window.addEventListener(
+      'load',
+      function () {
+        windowReady = true;
+        maybeFinish();
+      },
+      { once: true }
+    );
+
+    window.setTimeout(function () {
+      windowReady = true;
+      heroReady = true;
+      maybeFinish();
+    }, maxWait);
   }
 
   function initReveal() {
