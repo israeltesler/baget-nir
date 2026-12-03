@@ -9,7 +9,9 @@ body.order-builder-page {
 }
 
 #menu.order-builder-embed {
-  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(0.75rem, 3vw, 1.25rem);
+  padding: clamp(1.25rem, 3.5vw, 2rem) clamp(0.75rem, 3vw, 1.25rem)
+    clamp(1.5rem, 4vw, 2.5rem);
+  scroll-margin-top: calc(72px + 0.5rem);
   width: 100%;
   max-width: 100%;
   overflow-x: clip;
