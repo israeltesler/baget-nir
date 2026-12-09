@@ -44,8 +44,8 @@ export function GondolaAisle({
   const half = Math.ceil(products.length / 2)
   return (
     <>
-      <SideGondola x={-2.5} products={products.slice(0, half)} onSelect={onSelect} />
-      <SideGondola x={2.5} products={products.slice(half)} onSelect={onSelect} />
+      <SideGondola x={-3.85} products={products.slice(0, half)} onSelect={onSelect} />
+      <SideGondola x={3.85} products={products.slice(half)} onSelect={onSelect} />
     </>
   )
 }

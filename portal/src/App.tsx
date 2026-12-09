@@ -10,6 +10,8 @@ import { SceneCanvas } from './components/three/SceneCanvas'
 import { StoreMapScene } from './components/three/StoreMapScene'
 import { DepartmentNav } from './components/ui/DepartmentNav'
 import { SceneTransition } from './components/ui/SceneTransition'
+import { MobileWalkControls } from './components/ui/MobileWalkControls'
+import { PointerLook } from './components/three/controls/PointerLook'
 import { useAppStore } from './store/useAppStore'
 
 const Shop2D = lazy(() =>
@@ -36,6 +38,8 @@ function App() {
       {screen === 'success' && <SuccessScreen />}
 
       <SceneTransition />
+      <PointerLook />
+      <MobileWalkControls />
       <DepartmentNav />
       <CartDrawer />
       <ProductPanel />
@@ -45,13 +49,12 @@ function App() {
 
 function Store3DLayout({ screen }: { screen: 'map' | 'department' }) {
   const openShop2D = useAppStore((s) => s.openShop2D)
-  const cameraMode = screen === 'department' ? 'department' : 'map'
   const isDept = screen === 'department'
 
   return (
     <div className="relative h-[100dvh] w-full pt-16 pb-24">
       <SceneCanvas>
-        <CameraRig mode={cameraMode} />
+        {screen === 'map' && <CameraRig mode="map" />}
         <Suspense
           fallback={
             <mesh visible={false}>
@@ -69,7 +72,7 @@ function Store3DLayout({ screen }: { screen: 'map' | 'department' }) {
         subtitle={
           screen === 'map'
             ? 'בחרו מחלקה או בשורת המחלקות למטה'
-            : 'לחצו על מוצר על המדף או במקרר'
+            : 'WASD / ג׳ויסטיק לטיול · גרירה להסתכלות · לחיצה על מוצר'
         }
         light={isDept}
       />

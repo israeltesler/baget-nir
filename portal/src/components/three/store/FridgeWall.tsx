@@ -13,7 +13,7 @@ export function FridgeWall({
   onSelect: (id: string) => void
 }) {
   return (
-    <group position={[0, 0, -4.2]}>
+    <group position={[0, 0, 0]}>
       {/* Case body */}
       <mesh position={[0, 1.35, 0]} castShadow receiveShadow>
         <boxGeometry args={[7.2, 2.65, 0.85]} />
