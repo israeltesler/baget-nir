@@ -4,7 +4,7 @@ import { usePlayerStore } from '../../store/usePlayerStore'
 
 export function MobileWalkControls() {
   const screen = useAppStore((s) => s.screen)
-  if (screen !== 'department') return null
+  if (screen !== 'department' && screen !== 'map') return null
 
   return (
     <div className="pointer-events-none fixed inset-0 z-20 touch-none">

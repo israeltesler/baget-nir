@@ -7,7 +7,7 @@ export function PointerLook() {
   const screen = useAppStore((s) => s.screen)
 
   useEffect(() => {
-    if (screen !== 'department') return
+    if (screen !== 'department' && screen !== 'map') return
 
     let dragging = false
 

@@ -2,16 +2,16 @@ import { lazy, Suspense } from 'react'
 import { CartDrawer } from './components/cart/CartDrawer'
 import { LiveCartHud } from './components/cart/LiveCartHud'
 import { ProductPanel } from './components/cart/ProductPanel'
-import {
-  CinematicDepartmentView,
-  CinematicMapView,
-  CinematicProductChip,
-} from './components/cinematic/CinematicStoreView'
 import { SuccessScreen } from './components/checkout/SuccessScreen'
 import { ChainPicker } from './components/landing/ChainPicker'
 import { TopBar } from './components/layout/TopBar'
+import { PointerLook } from './components/three/controls/PointerLook'
+import { PremiumStoreScene } from './components/three/PremiumStoreScene'
+import { SceneCanvas } from './components/three/SceneCanvas'
 import { DepartmentNav } from './components/ui/DepartmentNav'
+import { MobileWalkControls } from './components/ui/MobileWalkControls'
 import { SceneTransition } from './components/ui/SceneTransition'
+import { EYE_HEIGHT } from './store/usePlayerStore'
 import { useAppStore } from './store/useAppStore'
 
 const Shop2D = lazy(() =>
@@ -20,8 +20,7 @@ const Shop2D = lazy(() =>
 
 function App() {
   const screen = useAppStore((s) => s.screen)
-  const selectedProductId = useAppStore((s) => s.selectedProductId)
-  const inCinematic = screen === 'map' || screen === 'department'
+  const inStore3D = screen === 'map' || screen === 'department'
 
   return (
     <div className="relative min-h-full bg-[#0a0f14]">
@@ -29,10 +28,20 @@ function App() {
 
       {screen === 'picker' && <ChainPicker />}
 
-      {inCinematic && (
+      {inStore3D && (
         <div className="relative h-[100dvh] w-full overflow-hidden pt-14 pb-[4.75rem]">
-          {screen === 'map' && <CinematicMapView />}
-          {screen === 'department' && <CinematicDepartmentView />}
+          <SceneCanvas cameraPosition={[0, EYE_HEIGHT, 13]} fov={68}>
+            <Suspense
+              fallback={
+                <mesh visible={false}>
+                  <boxGeometry args={[0.1, 0.1, 0.1]} />
+                </mesh>
+              }
+            >
+              <PremiumStoreScene />
+            </Suspense>
+          </SceneCanvas>
+          <StoreHint screen={screen} />
         </div>
       )}
 
@@ -44,15 +53,23 @@ function App() {
       {screen === 'success' && <SuccessScreen />}
 
       <LiveCartHud />
-      {selectedProductId && inCinematic && (
-        <CinematicProductChip productId={selectedProductId} />
-      )}
-
       <SceneTransition />
+      <PointerLook />
+      <MobileWalkControls />
       <DepartmentNav />
       <CartDrawer />
-      <ProductPanel variant={inCinematic ? 'cinematic' : 'default'} />
+      <ProductPanel />
     </div>
+  )
+}
+
+function StoreHint({ screen }: { screen: 'map' | 'department' }) {
+  return (
+    <p className="pointer-events-none absolute start-0 end-0 top-[4.25rem] z-10 px-4 text-center text-xs font-medium text-white/90 drop-shadow-md sm:text-sm">
+      {screen === 'map'
+        ? 'התקדמו בתוך החנות · WASD או ג׳ויסטיק · בחרו מחלקה למטה לקפיצה מהירה'
+        : 'טיילו במחלקה ובמסדרונות · לחצו על מוצר במדף'}
+    </p>
   )
 }
 

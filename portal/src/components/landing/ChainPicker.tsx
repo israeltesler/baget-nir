@@ -1,5 +1,4 @@
 import { CHAINS } from '../../data/chains'
-import { ENTRANCE_IMAGE } from '../../data/cinematicScenes'
 import { useAppStore } from '../../store/useAppStore'
 import type { ChainId } from '../../types'
 
@@ -14,23 +13,23 @@ export function ChainPicker() {
   return (
     <div className="relative flex min-h-[100dvh] flex-col justify-end overflow-hidden">
       <div
-        className="absolute inset-0 bg-cover bg-center cinematic-kenburns"
-        style={{ backgroundImage: `url(${ENTRANCE_IMAGE})` }}
-        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-70"
+        style={{
+          background: `
+            radial-gradient(ellipse 70% 45% at 50% 15%, rgba(13,148,136,0.35), transparent),
+            linear-gradient(180deg, #0b1219 0%, #0a0f14 55%, #0a0f14 100%)
+          `,
+        }}
       />
-      <div className="cinematic-vignette pointer-events-none absolute inset-0" />
-      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/20" />
 
-      <p className="pointer-events-none absolute start-0 end-0 top-[18%] z-10 px-6 text-center text-xs font-medium text-white/80">
-        העתיד של הקניות כבר כאן
-      </p>
-      <h1 className="pointer-events-none absolute start-0 end-0 top-[22%] z-10 px-4 text-center text-3xl font-bold leading-tight text-white drop-shadow-lg sm:text-4xl">
-        הסופרמרקט
-        <br />
-        הווירטואלי
-      </h1>
+      <div className="relative z-10 px-5 pt-24 text-center">
+        <p className="text-xs font-medium text-teal-400/90">העתיד של הקניות כבר כאן</p>
+        <h1 className="mt-2 text-3xl font-bold leading-tight text-white sm:text-4xl">
+          הסופרמרקט הווירטואלי
+        </h1>
+      </div>
 
-      <div className="relative z-10 mx-auto w-full max-w-lg rounded-t-3xl bg-gradient-to-t from-[#0a0f14] via-[#0a0f14ee] to-transparent px-5 pb-10 pt-8">
+      <div className="relative z-10 mx-auto w-full max-w-lg px-5 pb-10 pt-6">
         <p className="mb-3 text-center text-sm text-slate-400">סופר אחד · אינסוף חנויות</p>
 
         <div className="space-y-2">

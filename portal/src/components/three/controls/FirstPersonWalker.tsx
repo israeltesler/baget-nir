@@ -9,6 +9,7 @@ const keys = { w: false, a: false, s: false, d: false }
 
 export function FirstPersonWalker() {
   const departmentId = useAppStore((s) => s.departmentId)
+  const screen = useAppStore((s) => s.screen)
   const { camera } = useThree()
   const walkPhase = useRef(0)
 
@@ -30,30 +31,27 @@ export function FirstPersonWalker() {
   }, [])
 
   useEffect(() => {
-    usePlayerStore.getState().reset()
-  }, [departmentId])
+    const player = usePlayerStore.getState()
+    if (screen === 'department' && departmentId) {
+      player.teleportDepartment(departmentId)
+    } else {
+      player.teleportEntrance()
+    }
+  }, [departmentId, screen])
 
   useFrame((_, delta) => {
     const store = usePlayerStore.getState()
     const forward =
-      store.forward +
-      (keys.w ? 1 : 0) -
-      (keys.s ? 1 : 0)
-    const right =
-      store.right +
-      (keys.d ? 1 : 0) -
-      (keys.a ? 1 : 0)
+      store.forward + (keys.w ? 1 : 0) - (keys.s ? 1 : 0)
+    const right = store.right + (keys.d ? 1 : 0) - (keys.a ? 1 : 0)
 
     const moving = Math.hypot(forward, right) > 0.05
     usePlayerStore.setState({ walking: moving })
 
-    if (moving) {
-      walkPhase.current += delta * 9
-    } else {
-      walkPhase.current *= 0.9
-    }
+    if (moving) walkPhase.current += delta * 9
+    else walkPhase.current *= 0.9
 
-    const speed = 3.2 * delta
+    const speed = 3.45 * delta
     const yaw = store.yaw
     const dx = (Math.sin(yaw) * forward + Math.cos(yaw) * right) * speed
     const dz = (Math.cos(yaw) * forward - Math.sin(yaw) * right) * speed
@@ -71,7 +69,7 @@ export function FirstPersonWalker() {
 
     usePlayerStore.setState({ x: nx, z: nz })
 
-    const bob = moving ? Math.sin(walkPhase.current) * 0.045 : 0
+    const bob = moving ? Math.sin(walkPhase.current) * 0.04 : 0
     camera.position.set(nx, EYE_HEIGHT + bob, nz)
 
     const euler = new THREE.Euler(store.pitch, yaw, 0, 'YXZ')
