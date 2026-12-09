@@ -1,0 +1,38 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Assistant', system-ui, sans-serif;
+  --color-portal-bg: #0a0f14;
+  --color-portal-surface: #121a22;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--color-portal-bg);
+  color: #f1f5f9;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass {
+  background: rgba(15, 23, 32, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-strong {
+  background: rgba(10, 15, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+}
+
+.canvas-root {
+  touch-action: none;
+}
