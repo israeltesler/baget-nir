@@ -5,17 +5,13 @@ import { SuccessScreen } from './components/checkout/SuccessScreen'
 import { ChainPicker } from './components/landing/ChainPicker'
 import { TopBar } from './components/layout/TopBar'
 import { CameraRig } from './components/three/CameraRig'
+import { DepartmentScene } from './components/three/DepartmentScene'
 import { SceneCanvas } from './components/three/SceneCanvas'
+import { StoreMapScene } from './components/three/StoreMapScene'
 import { DepartmentNav } from './components/ui/DepartmentNav'
 import { SceneTransition } from './components/ui/SceneTransition'
 import { useAppStore } from './store/useAppStore'
 
-const StoreMapScene = lazy(() =>
-  import('./components/three/StoreMapScene').then((m) => ({ default: m.StoreMapScene })),
-)
-const DepartmentScene = lazy(() =>
-  import('./components/three/DepartmentScene').then((m) => ({ default: m.DepartmentScene })),
-)
 const Shop2D = lazy(() =>
   import('./components/shop/Shop2D').then((m) => ({ default: m.Shop2D })),
 )
@@ -50,12 +46,19 @@ function App() {
 function Store3DLayout({ screen }: { screen: 'map' | 'department' }) {
   const openShop2D = useAppStore((s) => s.openShop2D)
   const cameraMode = screen === 'department' ? 'department' : 'map'
+  const isDept = screen === 'department'
 
   return (
     <div className="relative h-[100dvh] w-full pt-16 pb-24">
       <SceneCanvas>
         <CameraRig mode={cameraMode} />
-        <Suspense fallback={null}>
+        <Suspense
+          fallback={
+            <mesh visible={false}>
+              <boxGeometry args={[0.1, 0.1, 0.1]} />
+            </mesh>
+          }
+        >
           {screen === 'map' && <StoreMapScene />}
           {screen === 'department' && <DepartmentScene />}
         </Suspense>
@@ -68,6 +71,7 @@ function Store3DLayout({ screen }: { screen: 'map' | 'department' }) {
             ? 'בחרו מחלקה או בשורת המחלקות למטה'
             : 'לחצו על מוצר על המדף או במקרר'
         }
+        light={isDept}
       />
 
       <button
@@ -81,11 +85,25 @@ function Store3DLayout({ screen }: { screen: 'map' | 'department' }) {
   )
 }
 
-function OverlayHint({ title, subtitle }: { title: string; subtitle: string }) {
+function OverlayHint({
+  title,
+  subtitle,
+  light,
+}: {
+  title: string
+  subtitle: string
+  light?: boolean
+}) {
   return (
     <div className="pointer-events-none absolute start-0 end-0 top-20 z-10 px-4 text-center">
-      <p className="text-sm font-semibold text-white">{title}</p>
-      <p className="text-xs text-slate-400">{subtitle}</p>
+      <div
+        className={`mx-auto inline-block max-w-md rounded-2xl px-4 py-2 ${
+          light ? 'bg-white/85 text-slate-800 shadow-md' : 'bg-black/50 text-white'
+        }`}
+      >
+        <p className="text-sm font-semibold">{title}</p>
+        <p className={`text-xs ${light ? 'text-slate-600' : 'text-slate-400'}`}>{subtitle}</p>
+      </div>
     </div>
   )
 }

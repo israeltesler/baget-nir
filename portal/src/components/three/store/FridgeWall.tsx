@@ -1,4 +1,3 @@
-import { Environment } from '@react-three/drei'
 import type { Product } from '../../../types'
 import { ProductBox } from './ProductBox'
 
@@ -15,8 +14,6 @@ export function FridgeWall({
 }) {
   return (
     <group position={[0, 0, -4.2]}>
-      <Environment preset="apartment" />
-
       {/* Case body */}
       <mesh position={[0, 1.35, 0]} castShadow receiveShadow>
         <boxGeometry args={[7.2, 2.65, 0.85]} />
@@ -45,15 +42,7 @@ export function FridgeWall({
       {/* Glass door */}
       <mesh position={[0, 1.35, 0.48]}>
         <boxGeometry args={[7, 2.5, 0.04]} />
-        <meshPhysicalMaterial
-          color="#ffffff"
-          transparent
-          opacity={0.22}
-          roughness={0.05}
-          metalness={0.1}
-          transmission={0.55}
-          thickness={0.2}
-        />
+        <meshStandardMaterial color="#e0f2fe" transparent opacity={0.35} roughness={0.1} />
       </mesh>
 
       {/* Frame accent */}

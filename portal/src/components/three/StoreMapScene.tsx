@@ -1,4 +1,4 @@
-import { Environment, Html, OrbitControls } from '@react-three/drei'
+import { Html, OrbitControls } from '@react-three/drei'
 import { useMemo } from 'react'
 import * as THREE from 'three'
 import { DEPARTMENTS } from '../../data/departments'
@@ -27,7 +27,6 @@ export function StoreMapScene() {
     <>
       <color attach="background" args={['#cfd8e3']} />
       <fog attach="fog" args={['#dbe4ec', 14, 32]} />
-      <Environment preset="apartment" />
       <ambientLight intensity={0.65} color="#fff7ed" />
       <directionalLight position={[6, 12, 8]} intensity={1} castShadow color="#fffbeb" />
 
