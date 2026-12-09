@@ -1,0 +1,1 @@
+supermarket-operations-starter.glb — CC0 1.0 “Supermarket Operations” starter scene from https://3dassets.dev/packs/supermarket-operations (no attribution required).

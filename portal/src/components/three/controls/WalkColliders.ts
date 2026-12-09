@@ -1,0 +1,1 @@
+export { canWalkTo } from '../store/storeLayout'
