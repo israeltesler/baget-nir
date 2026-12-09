@@ -17,6 +17,7 @@ interface AppState {
   enterDepartment: (id: DepartmentId) => void
   backToMap: () => void
   openShop2D: () => void
+  openScanDemo: () => void
   openProduct: (productId: string) => void
   closeProduct: () => void
   setPanelQty: (n: number) => void
@@ -46,6 +47,7 @@ export const useAppStore = create<AppState>((set) => ({
   backToMap: () =>
     set({ screen: 'map', departmentId: null, selectedProductId: null }),
   openShop2D: () => set({ screen: 'shop2d', selectedProductId: null }),
+  openScanDemo: () => set({ screen: 'scanDemo', selectedProductId: null }),
   openProduct: (productId) => set({ selectedProductId: productId, panelQty: 1 }),
   closeProduct: () => set({ selectedProductId: null }),
   setPanelQty: (n) => set({ panelQty: Math.max(1, Math.min(99, n)) }),

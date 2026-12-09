@@ -8,6 +8,7 @@ import { TopBar } from './components/layout/TopBar'
 import { PointerLook } from './components/three/controls/PointerLook'
 import { PremiumStoreScene } from './components/three/PremiumStoreScene'
 import { SceneCanvas } from './components/three/SceneCanvas'
+import { SpaceryScanDemo } from './components/scan/SpaceryScanDemo'
 import { DepartmentNav } from './components/ui/DepartmentNav'
 import { MobileWalkControls } from './components/ui/MobileWalkControls'
 import { SceneTransition } from './components/ui/SceneTransition'
@@ -50,12 +51,18 @@ function App() {
           <Shop2D />
         </Suspense>
       )}
+
+      {screen === 'scanDemo' && <SpaceryScanDemo />}
       {screen === 'success' && <SuccessScreen />}
 
       <LiveCartHud />
       <SceneTransition />
-      <PointerLook />
-      <MobileWalkControls />
+      {inStore3D && (
+        <>
+          <PointerLook />
+          <MobileWalkControls />
+        </>
+      )}
       <DepartmentNav />
       <CartDrawer />
       <ProductPanel />

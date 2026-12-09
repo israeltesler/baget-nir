@@ -44,4 +44,10 @@ export interface CartLine {
   imageUrl: string
 }
 
-export type AppScreen = 'picker' | 'map' | 'department' | 'shop2d' | 'success'
+export type AppScreen =
+  | 'picker'
+  | 'map'
+  | 'department'
+  | 'shop2d'
+  | 'scanDemo'
+  | 'success'

@@ -12,6 +12,7 @@ export function TopBar({ showModeToggle = true }: TopBarProps) {
   const screen = useAppStore((s) => s.screen)
   const setCartOpen = useAppStore((s) => s.setCartOpen)
   const openShop2D = useAppStore((s) => s.openShop2D)
+  const openScanDemo = useAppStore((s) => s.openScanDemo)
   const backToMap = useAppStore((s) => s.backToMap)
 
   const subtotal = useCartStore((s) => s.subtotal())
@@ -46,13 +47,16 @@ export function TopBar({ showModeToggle = true }: TopBarProps) {
 
       <div className="flex flex-1 items-center justify-center gap-2 px-1">
         {showModeToggle && screen !== 'picker' && screen !== 'success' && (
-          <nav className="mode-toggle hidden rounded-full p-1 sm:flex" aria-label="מצב קנייה">
+          <nav
+            className="mode-toggle flex max-w-[min(100%,20rem)] overflow-x-auto rounded-full p-1 [-ms-overflow-style:none] [scrollbar-width:none] sm:max-w-none [&::-webkit-scrollbar]:hidden"
+            aria-label="מצב קנייה"
+          >
             <button
               type="button"
               onClick={() => {
                 if (screen !== 'shop2d') openShop2D()
               }}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
                 screen === 'shop2d' ? 'bg-white text-slate-900 shadow' : 'text-slate-300 hover:text-white'
               }`}
             >
@@ -63,11 +67,24 @@ export function TopBar({ showModeToggle = true }: TopBarProps) {
               onClick={() => {
                 if (!in3D) backToMap()
               }}
-              className={`rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+              className={`shrink-0 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
                 in3D ? 'bg-white text-slate-900 shadow' : 'text-slate-300 hover:text-white'
               }`}
             >
               סופר תלת־ממדי
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (screen !== 'scanDemo') openScanDemo()
+              }}
+              className={`shrink-0 rounded-full px-2.5 py-1.5 text-[11px] font-semibold transition sm:px-3 sm:text-xs ${
+                screen === 'scanDemo'
+                  ? 'bg-white text-slate-900 shadow'
+                  : 'text-slate-300 hover:text-white'
+              }`}
+            >
+              דוגמת סריקה
             </button>
           </nav>
         )}
@@ -75,7 +92,7 @@ export function TopBar({ showModeToggle = true }: TopBarProps) {
 
       <button
         type="button"
-        onClick={screen === 'shop2d' ? backToMap : undefined}
+        onClick={screen === 'shop2d' || screen === 'scanDemo' ? backToMap : undefined}
         className="topbar-pill flex max-w-[42vw] items-center gap-2 rounded-full py-1.5 ps-1.5 pe-3 sm:max-w-none"
       >
         <span
