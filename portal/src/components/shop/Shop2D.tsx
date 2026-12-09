@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { DEPARTMENTS } from '../../data/departments'
-import { PRODUCTS } from '../../data/products'
+import { CHAIN_BANNER, productsForChain } from '../../data/chainCatalog'
 import { getChain } from '../../data/chains'
 import { formatILS, useProductPrice } from '../../hooks/useProductPrice'
 import { useAppStore } from '../../store/useAppStore'
@@ -15,13 +15,16 @@ export function Shop2D() {
   const [query, setQuery] = useState('')
   const [category, setCategory] = useState<DepartmentId | 'all'>('all')
 
+  const catalog = useMemo(() => productsForChain(chainId), [chainId])
+  const banner = CHAIN_BANNER[chainId]
+
   const filtered = useMemo(() => {
-    return PRODUCTS.filter((p) => {
+    return catalog.filter((p) => {
       if (category !== 'all' && p.departmentId !== category) return false
       if (!query.trim()) return true
       return p.name.includes(query.trim()) || p.description.includes(query.trim())
     })
-  }, [query, category])
+  }, [query, category, catalog])
 
   const lines = useCartStore((s) => s.lines)
   const subtotal = useCartStore((s) => s.subtotal())
@@ -37,9 +40,9 @@ export function Shop2D() {
             border: `1px solid ${chain.color}55`,
           }}
         >
-          <p className="text-sm font-medium text-white">מבצע השבוע ב־{chain.name}</p>
+          <p className="text-sm font-medium text-white">{banner.title}</p>
           <p className="mt-1 text-2xl font-bold" style={{ color: chain.color }}>
-            10% הנחה על מחלקת חלב
+            {banner.subtitle}
           </p>
         </div>
 

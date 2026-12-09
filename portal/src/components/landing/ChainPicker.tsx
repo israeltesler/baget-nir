@@ -36,6 +36,9 @@ export function ChainPicker() {
           העתיד של הקניות כבר כאן ·{' '}
           <span className="text-slate-200">סופר אחד · אינסוף חנויות</span>
         </p>
+        <p className="mt-6 text-center text-lg font-medium text-white/90">
+          מהספה, מהטלפון, מכל מקום
+        </p>
 
         <div className="mt-10 space-y-3">
           <p className="text-sm font-medium text-slate-300">בחרו רשת</p>

@@ -1,18 +1,28 @@
-import { Suspense } from 'react'
+import { lazy, Suspense } from 'react'
 import { CartDrawer } from './components/cart/CartDrawer'
 import { ProductPanel } from './components/cart/ProductPanel'
 import { SuccessScreen } from './components/checkout/SuccessScreen'
 import { ChainPicker } from './components/landing/ChainPicker'
 import { TopBar } from './components/layout/TopBar'
-import { Shop2D } from './components/shop/Shop2D'
-import { DepartmentScene } from './components/three/DepartmentScene'
+import { CameraRig } from './components/three/CameraRig'
 import { SceneCanvas } from './components/three/SceneCanvas'
-import { StoreMapScene } from './components/three/StoreMapScene'
 import { DepartmentNav } from './components/ui/DepartmentNav'
+import { SceneTransition } from './components/ui/SceneTransition'
 import { useAppStore } from './store/useAppStore'
+
+const StoreMapScene = lazy(() =>
+  import('./components/three/StoreMapScene').then((m) => ({ default: m.StoreMapScene })),
+)
+const DepartmentScene = lazy(() =>
+  import('./components/three/DepartmentScene').then((m) => ({ default: m.DepartmentScene })),
+)
+const Shop2D = lazy(() =>
+  import('./components/shop/Shop2D').then((m) => ({ default: m.Shop2D })),
+)
 
 function App() {
   const screen = useAppStore((s) => s.screen)
+  const in3D = screen === 'map' || screen === 'department'
 
   return (
     <div className="relative min-h-full bg-[#0a0f14]">
@@ -20,13 +30,16 @@ function App() {
 
       {screen === 'picker' && <ChainPicker />}
 
-      {(screen === 'map' || screen === 'department') && (
-        <ConversationLayout screen={screen} />
-      )}
+      {in3D && <Store3DLayout screen={screen} />}
 
-      {screen === 'shop2d' && <Shop2D />}
+      {screen === 'shop2d' && (
+        <Suspense fallback={<ScreenLoader label="טוען חנות 2D..." />}>
+          <Shop2D />
+        </Suspense>
+      )}
       {screen === 'success' && <SuccessScreen />}
 
+      <SceneTransition />
       <DepartmentNav />
       <CartDrawer />
       <ProductPanel />
@@ -34,31 +47,28 @@ function App() {
   )
 }
 
-function ConversationLayout({ screen }: { screen: 'map' | 'department' }) {
+function Store3DLayout({ screen }: { screen: 'map' | 'department' }) {
   const openShop2D = useAppStore((s) => s.openShop2D)
+  const cameraMode = screen === 'department' ? 'department' : 'map'
 
   return (
     <div className="relative h-[100dvh] w-full pt-16 pb-24">
-      {screen === 'map' && (
-        <>
-          <SceneCanvas cameraPosition={[0, 11, 8]}>
-            <Suspense fallback={null}>
-              <StoreMapScene />
-            </Suspense>
-          </SceneCanvas>
-          <OverlayHint title="מפת החנות מלמעלה" subtitle="בחרו מחלקה או השתמשו בסרגל למטה" />
-        </>
-      )}
-      {screen === 'department' && (
-        <>
-          <SceneCanvas cameraPosition={[0, 2.8, 5.5]}>
-            <Suspense fallback={null}>
-              <DepartmentScene />
-            </Suspense>
-          </SceneCanvas>
-          <OverlayHint title="סיור במחלקה" subtitle="לחצו על מוצר להוספה לסל" />
-        </>
-      )}
+      <SceneCanvas>
+        <CameraRig mode={cameraMode} />
+        <Suspense fallback={null}>
+          {screen === 'map' && <StoreMapScene />}
+          {screen === 'department' && <DepartmentScene />}
+        </Suspense>
+      </SceneCanvas>
+
+      <OverlayHint
+        title={screen === 'map' ? 'מפת החנות מלמעלה' : 'סיור במחלקה'}
+        subtitle={
+          screen === 'map'
+            ? 'בחרו מחלקה או השתמשו בסרגל למטה'
+            : 'לחצו על מוצר להוספה לסל'
+        }
+      />
 
       <button
         type="button"
@@ -76,6 +86,14 @@ function OverlayHint({ title, subtitle }: { title: string; subtitle: string }) {
     <div className="pointer-events-none absolute start-0 end-0 top-20 z-10 px-4 text-center">
       <p className="text-sm font-semibold text-white">{title}</p>
       <p className="text-xs text-slate-400">{subtitle}</p>
+    </div>
+  )
+}
+
+function ScreenLoader({ label }: { label: string }) {
+  return (
+    <div className="flex min-h-[50vh] items-center justify-center pt-24 text-sm text-slate-400">
+      {label}
     </div>
   )
 }

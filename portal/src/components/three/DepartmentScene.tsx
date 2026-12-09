@@ -1,6 +1,7 @@
 import { Environment, Html, OrbitControls, useTexture } from '@react-three/drei'
 import { Suspense, useMemo } from 'react'
-import { productsByDepartment } from '../../data/products'
+import * as THREE from 'three'
+import { productsForChain } from '../../data/chainCatalog'
 import { getDepartment } from '../../data/departments'
 import { getChain } from '../../data/chains'
 import { useAppStore } from '../../store/useAppStore'
@@ -13,7 +14,10 @@ export function DepartmentScene() {
   const chainId = useAppStore((s) => s.chainId)
   const dep = departmentId ? getDepartment(departmentId) : undefined
   const chain = getChain(chainId)
-  const products = departmentId ? productsByDepartment(departmentId) : []
+  const catalog = productsForChain(chainId)
+  const products = departmentId
+    ? catalog.filter((p) => p.departmentId === departmentId)
+    : []
   const factor = CHAIN_PRICE_FACTOR[chainId] ?? 1
 
   const layout = useMemo(() => {
@@ -138,7 +142,9 @@ function ProductPlane({
   price: number
   accent: string
 }) {
-  const texture = useTexture(product.imageUrl)
+  const texture = useTexture(product.imageUrl, (tex) => {
+    tex.colorSpace = THREE.SRGBColorSpace
+  })
   const openProduct = useAppStore((s) => s.openProduct)
 
   return (
@@ -156,7 +162,7 @@ function ProductPlane({
         }}
       >
         <planeGeometry args={[0.55, 0.55]} />
-        <meshBasicMaterial map={texture} transparent side={2} />
+        <meshBasicMaterial map={texture} transparent side={THREE.DoubleSide} />
       </mesh>
       <mesh position={[0, -0.42, 0]}>
         <planeGeometry args={[0.7, 0.18]} />

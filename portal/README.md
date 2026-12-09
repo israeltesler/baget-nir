@@ -42,4 +42,6 @@ This app lives in `portal/` and does **not** replace the existing bagel site at 
 
 ## Deploy
 
-Build output is `portal/dist`. On Vercel you can add a second project rooted at `portal/`, or serve `dist` under a `/portal` path matching `vite.config.ts` `base`.
+Build output is `portal/dist`. Recommended: **Vercel project** with root directory `portal` (includes `portal/vercel.json` SPA rewrites).
+
+`vite.config.ts` sets `base: '/portal/'` for subpath hosting on the main site if needed.
