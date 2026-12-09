@@ -5,7 +5,7 @@ import { getChain } from '../../data/chains'
 import { useAppStore } from '../../store/useAppStore'
 import { useCartStore } from '../../store/useCartStore'
 
-export function ProductPanel() {
+export function ProductPanel({ variant = 'default' }: { variant?: 'default' | 'cinematic' }) {
   const selectedProductId = useAppStore((s) => s.selectedProductId)
   const panelQty = useAppStore((s) => s.panelQty)
   const setPanelQty = useAppStore((s) => s.setPanelQty)
@@ -41,7 +41,13 @@ export function ProductPanel() {
         aria-label="סגור"
         onClick={closeProduct}
       />
-      <aside className="fixed start-3 top-24 z-40 w-[min(92vw,320px)] animate-none sm:start-4">
+      <aside
+        className={`fixed z-40 w-[min(92vw,320px)] animate-none ${
+          variant === 'cinematic'
+            ? 'start-1/2 top-auto bottom-28 -translate-x-1/2 sm:bottom-32 sm:start-4 sm:translate-x-0 sm:top-24'
+            : 'start-3 top-24 sm:start-4'
+        }`}
+      >
         <div className="overflow-hidden rounded-3xl border border-white/60 bg-white/92 shadow-2xl backdrop-blur-xl">
           <div className="relative aspect-square bg-slate-100">
             <img

@@ -31,27 +31,24 @@ export function Shop2D() {
   const setQty = useCartStore((s) => s.setQty)
 
   return (
-    <div className="flex min-h-full flex-col pt-20 lg:flex-row">
+    <div className="shop-shell flex min-h-full flex-col pt-[4.5rem] lg:flex-row">
       <main className="min-w-0 flex-1 px-4 pb-28 lg:pb-8 lg:pe-0">
         <div
-          className="mb-6 overflow-hidden rounded-2xl p-5 shadow-lg"
+          className="mb-5 overflow-hidden rounded-2xl p-5 text-white shadow-md"
           style={{
-            background: `linear-gradient(135deg, ${chain.color}44, ${chain.color}11)`,
-            border: `1px solid ${chain.color}55`,
+            background: `linear-gradient(135deg, ${chain.color}, ${chain.color}cc)`,
           }}
         >
-          <p className="text-sm font-medium text-white">{banner.title}</p>
-          <p className="mt-1 text-2xl font-bold" style={{ color: chain.color }}>
-            {banner.subtitle}
-          </p>
+          <p className="text-sm font-medium text-white/90">{banner.title}</p>
+          <p className="mt-1 text-xl font-bold sm:text-2xl">{banner.subtitle}</p>
         </div>
 
         <input
           type="search"
           value={query}
           onChange={(e) => setQuery(e.target.value)}
-          placeholder="חיפוש מוצרים..."
-          className="glass mb-4 w-full rounded-xl px-4 py-3 text-white placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-white/20"
+          placeholder="חיפוש מוצרים, מותגים וקטגוריות..."
+          className="shop-card mb-4 w-full rounded-2xl px-4 py-3 text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-500/30"
         />
 
         <div className="mb-5 flex gap-2 overflow-x-auto pb-1">
@@ -85,9 +82,13 @@ export function Shop2D() {
         {filtered.length === 0 && (
           <p className="py-16 text-center text-slate-500">לא נמצאו מוצרים</p>
         )}
+
+        <p className="pointer-events-none fixed start-1/2 bottom-6 z-20 -translate-x-1/2 rounded-full bg-slate-900/80 px-4 py-2 text-center text-xs font-medium text-white shadow-lg lg:bottom-8">
+          שני מצבי קנייה · סל אחד משותף
+        </p>
       </main>
 
-      <aside className="glass-strong fixed inset-x-0 bottom-0 z-10 flex max-h-[45vh] flex-col border-t border-white/10 lg:static lg:max-h-none lg:w-80 lg:shrink-0 lg:border-s lg:border-t-0">
+      <aside className="shop-card fixed inset-x-0 bottom-0 z-10 flex max-h-[45vh] flex-col border-t border-slate-200 lg:static lg:max-h-none lg:w-80 lg:shrink-0 lg:rounded-none lg:border-s lg:border-t-0">
         <MobileCartBar
           onOpenCart={() => setCartOpen(true)}
           subtotal={subtotal}
@@ -122,8 +123,9 @@ function CategoryChip({
       onClick={onClick}
       className="shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition"
       style={{
-        backgroundColor: active ? accent : 'rgba(255,255,255,0.08)',
-        color: active ? '#fff' : '#cbd5e1',
+        backgroundColor: active ? accent : '#fff',
+        color: active ? '#fff' : '#475569',
+        border: active ? 'none' : '1px solid #e2e8f0',
       }}
     >
       {label}
@@ -144,7 +146,7 @@ function ProductCard({
   const addLine = useCartStore((s) => s.addLine)
 
   return (
-    <article className="glass overflow-hidden rounded-2xl transition hover:border-white/20">
+    <article className="shop-card overflow-hidden rounded-2xl transition hover:shadow-md">
       <button type="button" onClick={onOpen} className="block w-full text-start">
         <img src={product.imageUrl} alt={product.name} className="aspect-square w-full object-cover" />
         <div className="p-3">
@@ -153,7 +155,7 @@ function ProductCard({
               {product.promo}
             </span>
           )}
-          <h3 className="font-semibold leading-tight">{product.name}</h3>
+          <h3 className="font-semibold leading-tight text-slate-900">{product.name}</h3>
           <p className="mt-2 text-lg font-bold" style={{ color: accent }}>
             {formatILS(price)}
           </p>
@@ -161,7 +163,7 @@ function ProductCard({
       </button>
       <button
         type="button"
-        className="w-full border-t border-white/10 py-2.5 text-sm font-semibold"
+        className="w-full border-t border-slate-100 py-2.5 text-sm font-semibold"
         style={{ color: accent }}
         onClick={() =>
           addLine({
@@ -217,20 +219,20 @@ function DesktopCartSidebar({
 }) {
   return (
     <div className="hidden flex-1 flex-col overflow-hidden lg:flex">
-      <div className="border-b border-white/10 px-4 py-3">
-        <h2 className="font-bold">סל קניות</h2>
-        <p className="text-xs text-slate-400">מסונכרן עם מצב 3D</p>
+      <div className="border-b border-slate-200 px-4 py-3">
+        <h2 className="font-bold text-slate-900">הסל שלי</h2>
+        <p className="text-xs text-slate-500">מתעדכן בזמן אמת · מסונכרן עם הסופר התלת־ממדי</p>
       </div>
       <ul className="flex-1 overflow-y-auto px-3 py-2">
         {lines.length === 0 ? (
           <li className="py-8 text-center text-sm text-slate-500">הסל ריק</li>
         ) : (
           lines.map((line) => (
-            <li key={line.productId} className="mb-2 flex gap-2 rounded-lg bg-white/5 p-2 text-sm">
+            <li key={line.productId} className="mb-2 flex gap-2 rounded-lg bg-slate-50 p-2 text-sm text-slate-900">
               <img src={line.imageUrl} alt="" className="h-12 w-12 rounded object-cover" />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-medium">{line.name}</p>
-                <p className="text-slate-400">{formatILS(line.price * line.qty)}</p>
+                <p className="text-slate-500">{formatILS(line.price * line.qty)}</p>
               </div>
               <div className="flex flex-col items-end gap-1 text-xs">
                 <button type="button" onClick={() => setQty(line.productId, line.qty + 1)}>

@@ -8,7 +8,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'p1',
     departmentId: 'produce',
-    name: 'עגבניות שרי',
+    name: 'עגבניות',
     description: 'ארוז 500 גרם, טרי מהמרכז',
     imageUrl: img('p1'),
     basePrice: 12.9,
@@ -25,18 +25,18 @@ export const PRODUCTS: Product[] = [
   {
     id: 'p3',
     departmentId: 'produce',
-    name: 'בננה',
-    description: 'קילו',
+    name: 'תפוזים - 1 ק"ג',
+    description: 'מתוקים ועסיסיים',
     imageUrl: img('p3'),
-    basePrice: 8.9,
+    basePrice: 7.9,
   },
   {
     id: 'p4',
     departmentId: 'bakery',
-    name: 'חלה טרייה',
-    description: 'אפויה היום',
+    name: 'באגט צרפתי',
+    description: 'אפייה טרייה מהטאבון',
     imageUrl: img('p4'),
-    basePrice: 14.0,
+    basePrice: 12.9,
   },
   {
     id: 'p5',
@@ -49,7 +49,7 @@ export const PRODUCTS: Product[] = [
   {
     id: 'p6',
     departmentId: 'dairy',
-    name: 'חלב 3%',
+    name: 'חלב טרי 3%',
     description: 'ליטר, תנובה',
     imageUrl: img('p6'),
     basePrice: 6.9,

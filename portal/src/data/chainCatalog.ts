@@ -28,8 +28,8 @@ const PROMO_BY_CHAIN: Record<
 export const CHAIN_BANNER: Record<ChainId, { title: string; subtitle: string }> =
   {
     gefen: {
-      title: 'ירקות ופירות מהטובים בארץ',
-      subtitle: '10% על מחלקת פירות וירקות השבוע',
+      title: 'מבצע השבוע',
+      subtitle: '1+1 על כל הפירות והירקות',
     },
     kehulim: {
       title: 'מבצעי כחולים — השבוע בלבד',
