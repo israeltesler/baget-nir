@@ -12,7 +12,7 @@ npm install
 npm run dev
 ```
 
-Open the URL Vite prints (paths are under `/portal/` because of the Vite `base`).
+Open **http://localhost:5173/** (in dev the base is `/`; production build uses `/portal/`).
 
 ```bash
 npm run build

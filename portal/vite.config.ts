@@ -2,7 +2,13 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
-export default defineConfig({
+// Dev: http://localhost:5173/  —  Prod/subpath: /portal/
+export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss()],
-  base: '/portal/',
-})
+  base: mode === 'production' ? '/portal/' : '/',
+  server: {
+    port: 5173,
+    strictPort: true,
+    open: true,
+  },
+}))
