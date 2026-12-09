@@ -7,6 +7,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [react(), tailwindcss()],
   base: mode === 'production' ? '/portal/' : '/',
   server: {
+    host: true,
     port: 5173,
     strictPort: true,
     open: true,
