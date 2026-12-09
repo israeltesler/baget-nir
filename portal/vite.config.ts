@@ -11,5 +11,6 @@ export default defineConfig(({ mode }) => ({
     port: 5173,
     strictPort: true,
     open: true,
+    allowedHosts: ['.loca.lt', '.ngrok-free.app', '.trycloudflare.com'],
   },
 }))
