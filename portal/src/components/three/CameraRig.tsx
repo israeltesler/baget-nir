@@ -6,8 +6,9 @@ export type CameraMode = 'map' | 'department'
 
 const MAP_POS = new THREE.Vector3(0, 11, 8)
 const MAP_LOOK = new THREE.Vector3(0, 0, 0)
-const DEPT_POS = new THREE.Vector3(0, 2.8, 5.5)
-const DEPT_LOOK = new THREE.Vector3(0, 1.2, -2.2)
+/** Eye-level aisle POV like reference video */
+const DEPT_POS = new THREE.Vector3(0, 1.62, 2.85)
+const DEPT_LOOK = new THREE.Vector3(0, 1.38, -3.8)
 
 export function CameraRig({ mode }: { mode: CameraMode }) {
   const { camera } = useThree()

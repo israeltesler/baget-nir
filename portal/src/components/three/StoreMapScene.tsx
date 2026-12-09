@@ -1,15 +1,14 @@
-import { Html, OrbitControls } from '@react-three/drei'
-import { useFrame } from '@react-three/fiber'
-import { useMemo, useRef } from 'react'
+import { Environment, Html, OrbitControls } from '@react-three/drei'
+import { useMemo } from 'react'
 import * as THREE from 'three'
 import { DEPARTMENTS } from '../../data/departments'
 import { getChain } from '../../data/chains'
 import { useAppStore } from '../../store/useAppStore'
 import type { DepartmentId } from '../../types'
 
-const ZONE_W = 2.8
-const ZONE_D = 2.2
-const GAP = 0.35
+const ZONE_W = 2.6
+const ZONE_D = 2
+const GAP = 0.45
 
 export function StoreMapScene() {
   const chainId = useAppStore((s) => s.chainId)
@@ -26,75 +25,65 @@ export function StoreMapScene() {
 
   return (
     <>
-      <color attach="background" args={['#0a0f14']} />
-      <fog attach="fog" args={['#0a0f14', 12, 28]} />
-      <ambientLight intensity={0.35} />
-      <directionalLight position={[8, 14, 6]} intensity={1.2} castShadow />
-      <directionalLight position={[-6, 10, -4]} intensity={0.4} color="#a5f3fc" />
+      <color attach="background" args={['#cfd8e3']} />
+      <fog attach="fog" args={['#dbe4ec', 14, 32]} />
+      <Environment preset="apartment" />
+      <ambientLight intensity={0.65} color="#fff7ed" />
+      <directionalLight position={[6, 12, 8]} intensity={1} castShadow color="#fffbeb" />
 
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
-        <planeGeometry args={[16, 12]} />
-        <meshStandardMaterial color="#1a2332" roughness={0.85} metalness={0.1} />
-      </mesh>
-
-      {/* Aisle markings */}
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.01, 0]}>
-        <planeGeometry args={[14, 0.08]} />
-        <meshBasicMaterial color="#334155" />
+        <planeGeometry args={[18, 14]} />
+        <meshStandardMaterial color="#e8ecf1" roughness={0.4} />
       </mesh>
 
       {zones.map((zone) => (
-        <MapZone
+        <MiniDepartmentZone
           key={zone.id}
           name={zone.name}
           icon={zone.icon}
+          deptId={zone.id}
           position={zone.position}
           color={chain.color}
           onClick={() => enterDepartment(zone.id as DepartmentId)}
         />
       ))}
 
-      <BirdEyeHint />
-
       <OrbitControls
         enablePan={false}
-        minPolarAngle={0.2}
-        maxPolarAngle={Math.PI / 2.2}
-        minDistance={10}
-        maxDistance={18}
+        minPolarAngle={0.25}
+        maxPolarAngle={Math.PI / 2.15}
+        minDistance={9}
+        maxDistance={17}
         target={[0, 0, 0]}
       />
     </>
   )
 }
 
-function MapZone({
+function MiniDepartmentZone({
   position,
   name,
   icon,
+  deptId,
   color,
   onClick,
 }: {
   position: [number, number, number]
   name: string
   icon: string
+  deptId: string
   color: string
   onClick: () => void
 }) {
-  const meshRef = useRef<THREE.Mesh>(null)
-  const [x] = position
-
-  useFrame((state) => {
-    if (!meshRef.current) return
-    meshRef.current.position.y = 0.12 + Math.sin(state.clock.elapsedTime * 1.5 + x) * 0.02
-  })
+  const isFridge = deptId === 'dairy' || deptId === 'beverages'
+  const isBakery = deptId === 'bakery'
+  const isProduce = deptId === 'produce'
 
   return (
     <group position={position}>
       <mesh
-        ref={meshRef}
-        position={[0, 0.12, 0]}
-        castShadow
+        position={[0, 0.02, 0]}
+        rotation={[-Math.PI / 2, 0, 0]}
         onClick={(e) => {
           e.stopPropagation()
           onClick()
@@ -106,41 +95,46 @@ function MapZone({
           document.body.style.cursor = 'default'
         }}
       >
-        <boxGeometry args={[ZONE_W, 0.24, ZONE_D]} />
+        <planeGeometry args={[ZONE_W, ZONE_D]} />
         <meshStandardMaterial
-          color={color}
-          emissive={color}
-          emissiveIntensity={0.15}
-          roughness={0.4}
-          metalness={0.3}
+          color={isProduce ? '#bbf7d0' : isBakery ? '#fde68a' : '#f1f5f9'}
+          roughness={0.5}
         />
       </mesh>
-      {/* Shelving hint stripes */}
-      <mesh position={[0, 0.28, 0]}>
-        <boxGeometry args={[ZONE_W * 0.85, 0.08, ZONE_D * 0.7]} />
-        <meshStandardMaterial color="#94a3b8" roughness={0.6} />
+
+      {/* Mini fixtures */}
+      <mesh position={[0, 0.35, 0]} castShadow>
+        <boxGeometry args={[ZONE_W * 0.85, 0.55, ZONE_D * 0.55]} />
+        <meshStandardMaterial
+          color={isFridge ? '#e0f2fe' : isBakery ? '#d4a574' : '#cbd5e1'}
+          emissive={isFridge ? color : '#000000'}
+          emissiveIntensity={isFridge ? 0.15 : 0}
+          metalness={isFridge ? 0.35 : 0.1}
+        />
       </mesh>
-      <Html
-        center
-        position={[0, 1.1, 0]}
-        distanceFactor={8}
-        style={{ pointerEvents: 'none' }}
-      >
-        <div className="glass rounded-xl px-3 py-2 text-center shadow-lg">
+
+      <mesh position={[0, 0.72, 0]}>
+        <boxGeometry args={[ZONE_W * 0.7, 0.06, ZONE_D * 0.4]} />
+        <meshStandardMaterial color="#94a3b8" />
+      </mesh>
+
+      <Html center position={[0, 1.15, 0]} distanceFactor={8} style={{ pointerEvents: 'none' }}>
+        <div
+          className="rounded-xl border border-white/40 bg-white/90 px-3 py-2 text-center shadow-lg"
+          style={{ color: '#0f172a' }}
+        >
           <div className="text-lg">{icon}</div>
-          <div className="whitespace-nowrap text-xs font-bold text-white">{name}</div>
+          <div className="whitespace-nowrap text-xs font-bold">{name}</div>
+          <div className="mt-0.5 text-[10px] font-medium" style={{ color }}>
+            כניסה למחלקה
+          </div>
         </div>
       </Html>
-    </group>
-  )
-}
 
-function BirdEyeHint() {
-  return (
-    <Html position={[0, 0.05, -5.5]} center transform sprite>
-      <p className="rounded-full bg-black/50 px-3 py-1 text-[10px] text-slate-300">
-        לחצו על מחלקה לכניסה
-      </p>
-    </Html>
+      <mesh position={[0, 0.08, 0]}>
+        <ringGeometry args={[ZONE_W * 0.35, ZONE_W * 0.38, 32]} />
+        <meshBasicMaterial color={color} transparent opacity={0.35} side={THREE.DoubleSide} />
+      </mesh>
+    </group>
   )
 }

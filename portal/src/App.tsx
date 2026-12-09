@@ -25,7 +25,7 @@ function App() {
   const in3D = screen === 'map' || screen === 'department'
 
   return (
-    <div className="relative min-h-full bg-[#0a0f14]">
+    <div className="relative min-h-full bg-[#0a0f14] [&_.canvas-root]:brightness-[1.02]">
       {screen !== 'picker' && <TopBar showModeToggle={screen !== 'success'} />}
 
       {screen === 'picker' && <ChainPicker />}
@@ -65,8 +65,8 @@ function Store3DLayout({ screen }: { screen: 'map' | 'department' }) {
         title={screen === 'map' ? 'מפת החנות מלמעלה' : 'סיור במחלקה'}
         subtitle={
           screen === 'map'
-            ? 'בחרו מחלקה או השתמשו בסרגל למטה'
-            : 'לחצו על מוצר להוספה לסל'
+            ? 'בחרו מחלקה או בשורת המחלקות למטה'
+            : 'לחצו על מוצר על המדף או במקרר'
         }
       />
 
