@@ -8,11 +8,11 @@ export function TemplateStoreLighting({ children }: { children: ReactNode }) {
       <color attach="background" args={['#c8d0dc']} />
       <fog attach="fog" args={['#d8e0ea', 6, 28]} />
 
-      <ambientLight intensity={0.5} color="#fff8f0" />
-      <hemisphereLight intensity={0.45} color="#ffffff" groundColor="#94a3b8" />
+      <ambientLight intensity={0.85} color="#fff8f0" />
+      <hemisphereLight intensity={0.65} color="#ffffff" groundColor="#94a3b8" />
       <directionalLight
         position={[6, 14, 8]}
-        intensity={1.25}
+        intensity={1.65}
         castShadow
         shadow-mapSize={[2048, 2048]}
         shadow-camera-left={-12}

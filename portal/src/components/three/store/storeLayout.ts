@@ -7,7 +7,11 @@ export const WALK_ZONES: WalkZone[] = [
   { minX: -6.5, maxX: 6.5, minZ: -5.8, maxZ: 5.8 },
 ]
 
-export const ENTRANCE_SPAWN = { x: 0, z: 4.8, yaw: Math.PI }
+/** Center aisle, facing the checkout end of the CC0 layout. */
+export const ENTRANCE_SPAWN = { x: 0, z: -1.2, yaw: 0 }
+
+/** Applied once on spawn (radians, negative = look slightly down). */
+export const ENTRANCE_PITCH = -0.12
 
 export const DEPARTMENT_SPAWNS: Record<
   DepartmentId,

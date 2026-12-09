@@ -31,7 +31,7 @@ function App() {
 
       {inStore3D && (
         <div className="relative h-[100dvh] w-full overflow-hidden pt-14 pb-[4.75rem]">
-          <SceneCanvas cameraPosition={[0, EYE_HEIGHT, 5.5]} fov={68}>
+          <SceneCanvas cameraPosition={[0, EYE_HEIGHT, -1.2]} fov={72}>
             <Suspense
               fallback={
                 <mesh visible={false}>

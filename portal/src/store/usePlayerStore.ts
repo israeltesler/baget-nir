@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import type { DepartmentId } from '../types'
 import {
   DEPARTMENT_SPAWNS,
+  ENTRANCE_PITCH,
   ENTRANCE_SPAWN,
 } from '../components/three/store/storeLayout'
 
@@ -44,7 +45,7 @@ export const usePlayerStore = create<PlayerState>((set) => ({
       x: ENTRANCE_SPAWN.x,
       z: ENTRANCE_SPAWN.z,
       yaw: ENTRANCE_SPAWN.yaw,
-      pitch: 0,
+      pitch: ENTRANCE_PITCH,
       forward: 0,
       right: 0,
     }),

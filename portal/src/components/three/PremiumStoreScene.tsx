@@ -6,7 +6,6 @@ import { getChain } from '../../data/chains'
 import type { DepartmentId, Product } from '../../types'
 import { useAppStore } from '../../store/useAppStore'
 import { FirstPersonWalker } from './controls/FirstPersonWalker'
-import { VisualEffects } from './controls/VisualEffects'
 import { BakeryDisplay } from './store/BakeryDisplay'
 import { FridgeWall } from './store/FridgeWall'
 import { GondolaAisle } from './store/GondolaAisle'
@@ -94,7 +93,6 @@ export function PremiumStoreScene() {
       </Suspense>
 
       <FirstPersonWalker />
-      <VisualEffects />
     </TemplateStoreLighting>
   )
 }
