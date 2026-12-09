@@ -2,32 +2,23 @@ import type { DepartmentId } from '../../../types'
 
 export type WalkZone = { minX: number; maxX: number; minZ: number; maxZ: number }
 
-/** Walkable floor regions (union). Shelf volumes are excluded. */
+/** Walkable floor inside CC0 Supermarket Operations (×3 scale). */
 export const WALK_ZONES: WalkZone[] = [
-  { minX: -2.4, maxX: 2.4, minZ: -26, maxZ: 16 },
-  { minX: -10.5, maxX: 10.5, minZ: 5.5, maxZ: 10.5 },
-  { minX: -10.5, maxX: 10.5, minZ: -4.5, maxZ: -0.5 },
-  { minX: -10.5, maxX: 10.5, minZ: -16.5, maxZ: -12.5 },
-  { minX: -10.2, maxX: -2.6, minZ: 2.5, maxZ: 10 },
-  { minX: 2.6, maxX: 10.2, minZ: 2.5, maxZ: 10 },
-  { minX: -10.2, maxX: -2.6, minZ: -12, maxZ: -0.5 },
-  { minX: 2.6, maxX: 10.2, minZ: -12, maxZ: -0.5 },
-  { minX: -10.2, maxX: -2.6, minZ: -24, maxZ: -12.5 },
-  { minX: 2.6, maxX: 10.2, minZ: -24, maxZ: -12.5 },
+  { minX: -6.5, maxX: 6.5, minZ: -5.8, maxZ: 5.8 },
 ]
 
-export const ENTRANCE_SPAWN = { x: 0, z: 13, yaw: 0 }
+export const ENTRANCE_SPAWN = { x: 0, z: 4.8, yaw: Math.PI }
 
 export const DEPARTMENT_SPAWNS: Record<
   DepartmentId,
   { x: number; z: number; yaw: number }
 > = {
-  produce: { x: -6.5, z: 7, yaw: Math.PI / 2 },
-  bakery: { x: 6.5, z: 7, yaw: -Math.PI / 2 },
-  dairy: { x: -6.5, z: -5, yaw: Math.PI / 2 },
-  beverages: { x: 6.5, z: -5, yaw: -Math.PI / 2 },
-  snacks: { x: -6.5, z: -17, yaw: Math.PI / 2 },
-  household: { x: 6.5, z: -17, yaw: -Math.PI / 2 },
+  produce: { x: -4.2, z: 3.2, yaw: Math.PI / 2 },
+  bakery: { x: 4.2, z: 3.2, yaw: -Math.PI / 2 },
+  dairy: { x: -4.2, z: 0.5, yaw: Math.PI / 2 },
+  beverages: { x: 4.2, z: 0.5, yaw: -Math.PI / 2 },
+  snacks: { x: -4.2, z: -2.8, yaw: Math.PI / 2 },
+  household: { x: 4.2, z: -2.8, yaw: -Math.PI / 2 },
 }
 
 export function canWalkTo(x: number, z: number): boolean {
@@ -37,10 +28,10 @@ export function canWalkTo(x: number, z: number): boolean {
 }
 
 export const DEPARTMENT_ZONE_LABELS: Record<DepartmentId, { x: number; z: number }> = {
-  produce: { x: -7.5, z: 8 },
-  bakery: { x: 7.5, z: 8 },
-  dairy: { x: -7.5, z: -4 },
-  beverages: { x: 7.5, z: -4 },
-  snacks: { x: -7.5, z: -16 },
-  household: { x: 7.5, z: -16 },
+  produce: { x: -5, z: 3.5 },
+  bakery: { x: 5, z: 3.5 },
+  dairy: { x: -5, z: 0.8 },
+  beverages: { x: 5, z: 0.8 },
+  snacks: { x: -5, z: -2.5 },
+  household: { x: 5, z: -2.5 },
 }
